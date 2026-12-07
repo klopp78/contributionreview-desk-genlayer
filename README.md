@@ -1,6 +1,6 @@
 # ContributionReview Desk
 
-Work in progress. No live website or deployed contract is available yet.
+Work in progress. Browser interface is implemented; no live deployment is configured yet.
 
 This prototype reviews submitted text against a rubric fixed by the organizer
 before submission. Each wallet may submit once per call. Author and organizer
@@ -10,8 +10,9 @@ after a bounded timeout, rather than being silently accepted.
 
 The GenLayer contract persists submitted text and canonical SHA-256 commitments.
 Validators independently assess the same immutable material. The current
-prototype requires exact agreement on findings, including excerpts and reasons;
-this is conservative and can fail on harmless wording variation.
+validators independently classify each criterion, then validate every proposed
+excerpt and reason against the immutable text. Classification disagreement or
+unsupported reasoning rejects the result, without requiring identical prose.
 
 ## Limits
 
