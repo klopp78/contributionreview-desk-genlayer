@@ -6,6 +6,26 @@ export function canonical(value) {
 export async function sha(value) {
   return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)))].map(x => x.toString(16).padStart(2, '0')).join('');
 }
+export async function switchToStudionet(provider) {
+  const chainId='0xf22f';
+  if(BigInt(await provider.request({method:'eth_chainId'}))!==61999n){
+    try{
+      await provider.request({method:'wallet_switchEthereumChain',params:[{chainId}]});
+    }catch(error){
+      if(Number(error?.code)!==4902&&Number(error?.data?.originalError?.code)!==4902)throw error;
+      await provider.request({method:'wallet_addEthereumChain',params:[{
+        chainId,chainName:'Genlayer Studio Network',
+        nativeCurrency:{name:'GEN Token',symbol:'GEN',decimals:18},
+        rpcUrls:['https://studio.genlayer.com/api'],
+        blockExplorerUrls:['https://explorer-studio.genlayer.com'],
+      }]});
+      if(BigInt(await provider.request({method:'eth_chainId'}))!==61999n)
+        await provider.request({method:'wallet_switchEthereumChain',params:[{chainId}]});
+    }
+  }
+  if(BigInt(await provider.request({method:'eth_chainId'}))!==61999n)
+    throw Error('Wallet did not select Studionet 61999.');
+}
 export function checkFinal(tx, hash, owner, address) {
   if (tx.statusName !== 'FINALIZED' || tx.lifecycle?.state !== 'finalized' || tx.lifecycle?.outcome !== 'accepted' || tx.txExecutionResultName !== 'FINISHED_WITH_RETURN') throw Error('Execution has not finalized successfully.');
   if ((tx.hash || tx.txId)?.toLowerCase() !== hash.toLowerCase() || (tx.from_address || tx.sender)?.toLowerCase() !== owner.toLowerCase() || (tx.to_address || tx.recipient)?.toLowerCase() !== address.toLowerCase()) throw Error('Transaction identity mismatch.');

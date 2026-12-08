@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {canonical, sha, checkFinal, checkRecord} from '../docs/client-core.js';
+import {canonical, sha, checkFinal, checkRecord, switchToStudionet} from '../docs/client-core.js';
 test('canonical encoding agrees with Python ensure_ascii', () => {
   assert.equal(canonical({z:'\u00e9\ud83d\ude00',a:[1,true]}), '{"a":[1,true],"z":"\\u00e9\\ud83d\\ude00"}');
 });
@@ -26,4 +26,26 @@ test('entry binds immutable body and author, review binds complete statement',as
   const statement={entry_id:record.id,body:record.body};const review={entry_id:record.id,statement,statement_sha256:await sha(canonical(statement)),findings:[]};
   const rid='crr_'+await sha(canonical(review));await checkRecord(review,rid,{method:'assess',args:[record.id]});
   await assert.rejects(checkRecord({...review,statement:{...statement,body:'changed'}},rid));
+});
+test('network switch requests only the configured Studionet',async()=>{
+  let chain='0x1';const calls=[];
+  const provider={request:async request=>{calls.push(request);if(request.method==='eth_chainId')return chain;assert.equal(request.method,'wallet_switchEthereumChain');assert.deepEqual(request.params,[{chainId:'0xf22f'}]);chain='0xf22f';}};
+  await switchToStudionet(provider);
+  assert.equal(calls.filter(x=>x.method==='wallet_switchEthereumChain').length,1);
+  calls.length=0;await switchToStudionet(provider);assert(calls.every(x=>x.method==='eth_chainId'));
+});
+test('network switch respects refusal and verifies the resulting chain',async()=>{
+  const refused={request:async({method})=>{if(method==='eth_chainId')return '0x1';throw Object.assign(Error('Rejected'),{code:4001});}};
+  await assert.rejects(switchToStudionet(refused),/Rejected/);
+  await assert.rejects(switchToStudionet({request:async({method})=>method==='eth_chainId'?'0x1':null}),/did not select/);
+});
+test('missing network adds only official public Studionet metadata',async()=>{
+  let chain='0x1',added=false;
+  const provider={request:async request=>{
+    if(request.method==='eth_chainId')return chain;
+    if(request.method==='wallet_switchEthereumChain'){if(!added)throw Object.assign(Error('Missing chain'),{code:4902});chain='0xf22f';return null;}
+    assert.equal(request.method,'wallet_addEthereumChain');
+    assert.equal(request.params[0].chainId,'0xf22f');assert.deepEqual(request.params[0].rpcUrls,['https://studio.genlayer.com/api']);assert.equal(request.params[0].nativeCurrency.decimals,18);added=true;
+  }};
+  await switchToStudionet(provider);assert.equal(chain,'0xf22f');
 });

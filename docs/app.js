@@ -1,7 +1,7 @@
 import {createClient,abi} from 'https://esm.sh/genlayer-js@2.0.0?bundle';
 import {studionet} from 'https://esm.sh/genlayer-js@2.0.0/chains?bundle';
 import {TransactionHashVariant} from 'https://esm.sh/genlayer-js@2.0.0/types?bundle';
-import {checkFinal,checkRecord} from './client-core.js';
+import {checkFinal,checkRecord,switchToStudionet} from './client-core.js';
 const $=id=>document.getElementById(id), providers=new Map();
 let reader,writer,account,address,offset=0,entryOffset=0,busy=false,pending=null,activeProvider=null;
 function status(s){$('status').textContent=s}
@@ -47,6 +47,7 @@ $('use').onclick=()=>guarded(load);$('refresh').onclick=()=>guarded(()=>refresh(
 async function entries(append=false){if(!append){entryOffset=0;$('entries').replaceChildren()}const ids=JSON.parse(await read('list_entries',[BigInt(entryOffset),10n]));for(const id of ids){const r=JSON.parse(await read('get_entry',[id]));await checkRecord(r,id,{address,account});const row=document.createElement('article'),p=document.createElement('p'),b=document.createElement('button');p.className='id';p.textContent=id+' · '+r.status;b.textContent='Open entry';b.onclick=()=>guarded(async()=>{$('entry-id').value=id;await entryRead()});row.append(p,b);$('entries').append(row)}entryOffset+=ids.length;$('entries-more').hidden=ids.length<10}
 $('entries-refresh').onclick=()=>guarded(()=>entries());$('entries-more').onclick=()=>guarded(()=>entries(true));
 $('wallet').onchange=invalidate;
+$('switch-network').onclick=()=>guarded(async()=>{const p=providers.get($('wallet').value);if(!p)throw Error('Select a wallet first.');status('Confirm Studionet 61999 in the selected wallet.');await switchToStudionet(p);invalidate();status('Studionet 61999 selected. Connect wallet.');});
 $('connect').onclick=()=>guarded(async()=>{if(!reader)await load();const p=providers.get($('wallet').value);if(!p)throw Error('Select a wallet.');if(activeProvider){activeProvider.removeListener?.('accountsChanged',invalidate);activeProvider.removeListener?.('chainChanged',invalidate)}try{account=(await p.request({method:'eth_requestAccounts'}))[0];if(!account)throw Error('No account selected.');writer=createClient({chain:studionet,provider:p,account});await identity();activeProvider=p;p.on?.('accountsChanged',invalidate);p.on?.('chainChanged',invalidate);$('connect').textContent=account.slice(0,6)+'…'+account.slice(-4);status('Wallet connected.')}catch(e){writer=null;account=null;throw e}});
 $('create').onsubmit=e=>{e.preventDefault();guarded(async()=>{const f=new FormData(e.target),rubric=String(f.get('rubric')).split('\n').map(x=>x.trim()).filter(Boolean),deadline=Math.floor(new Date(f.get('deadline')).getTime()/1000);if(!Number.isFinite(deadline))throw Error('Invalid deadline.');await send('create_call',[String(f.get('title')),JSON.stringify(rubric),BigInt(deadline),BigInt(Number(f.get('hours'))*3600),crypto.randomUUID()]);await refresh()})};
 $('entry-form').onsubmit=e=>{e.preventDefault();guarded(()=>{const f=new FormData(e.target);return send('submit_entry',[String(f.get('call')),String(f.get('body'))])})};
