@@ -1,0 +1,15 @@
+{
+  "verificationInProgress": false,
+  "owner": "0xE22D4Dc6865BD451411479D3A146EAFBd87D156B",
+  "finalizer": "0x58f6c58213afb34dcbbaee9f786a8eb540c0590e",
+  "callId": "crc_e2f8fad96efb3c1fda294d83c2c6cc24b811a1b902a7eda13b3074a5cf9ba230",
+  "entryId": "cre_c4fac77f1a364f0cc10ead10d47f21b9c6cdd1efafa4f5a303653c07d769f041",
+  "transactions": [
+    {"method":"create_call","hash":"0x20fb7cee161506293d2e52e1a6f56ac43020c36b841484cc1d7a54d159d48288"},
+    {"method":"submit_entry","hash":"0x470874517a989af6b145f84b2cfdd43426a97c9ee5292106cd1f9b6cf6a28246"},
+    {"method":"assess","hash":"0x16dd2418c280f4e7aee0ce30911e58af13fc8acaedcb2847664620d9e2fa5a84"},
+    {"method":"appeal","hash":"0x729da7d738c027c7d1962957f1d0a4165ac3a3a1e27150508c9119c4e0afab98"},
+    {"method":"assess","hash":"0xd66e7cb3921552a79383ce59335b6284ff42f5ac52b0bb6b8dd45509fbf96acd"},
+    {"method":"finalize","hash":"0x90d0c2d4742691f20958ea764a8d751ade3cb0b356e86f4168c077a3738972ee"}
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "checkedAt": "2026-12-08T06:29:18.424Z",
+  "synthetic": true,
+  "network": "studionet",
+  "chainId": 61999,
+  "address": "0xF130E95Fa669Db5dF145f5e3892a523402Bf97E7",
+  "sourceCommit": "b016e48662da0bfeedbe7c146e8f55858251a17d",
+  "callId": "crc_e2f8fad96efb3c1fda294d83c2c6cc24b811a1b902a7eda13b3074a5cf9ba230",
+  "entryId": "cre_c4fac77f1a364f0cc10ead10d47f21b9c6cdd1efafa4f5a303653c07d769f041",
+  "call": {
+    "appeal_seconds": 600,
+    "chain_id": 61999,
+    "closes_at": 1796775621,
+    "contract": "0xf130e95fa669db5df145f5e3892a523402bf97e7",
+    "nonce": "release-b016e48-demo-1",
+    "organizer": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+    "rubric": [
+      "Explicitly states that text review cannot verify real-world identity.",
+      "Explicitly states that an approving review does not trigger payment."
+    ],
+    "schema": "contributionreview.v1",
+    "title": "Evidence limitations - reproducible review demo"
+  },
+  "entry": {
+    "appeal": "Please reassess both criteria against the exact two opening sentences, not against any external claims. Preserve the first review and explain whether either criterion needs unavailable evidence.",
+    "appeal_deadline": 1796690454,
+    "author": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+    "body": "This text review cannot verify real-world identity. An approving review does not trigger a payment. The rubric is fixed before submission; the author can appeal once, and each review round stays available for inspection.",
+    "body_sha256": "ab89104405cbdecddd8f4299e2871bff67809bfc654d0c25dc0541c0a5a4c18f",
+    "call_id": "crc_e2f8fad96efb3c1fda294d83c2c6cc24b811a1b902a7eda13b3074a5cf9ba230",
+    "final_review": "crr_3e20ea8b7838acca1375b1576ac991d2089d4756bec9c362a9466e74d9644093",
+    "id": "cre_c4fac77f1a364f0cc10ead10d47f21b9c6cdd1efafa4f5a303653c07d769f041",
+    "reviews": [
+      "crr_71ab942b17a2920561342ba2f4076f7bb630d0efb787c2cb07c17724d0e43f7c",
+      "crr_3e20ea8b7838acca1375b1576ac991d2089d4756bec9c362a9466e74d9644093"
+    ],
+    "rubric_sha256": "e2f8fad96efb3c1fda294d83c2c6cc24b811a1b902a7eda13b3074a5cf9ba230",
+    "status": "finalized",
+    "submitted_at": 1796689439
+  },
+  "reviews": [
+    {
+      "entry_id": "cre_c4fac77f1a364f0cc10ead10d47f21b9c6cdd1efafa4f5a303653c07d769f041",
+      "findings": [
+        {
+          "index": 0,
+          "quote": "This text review cannot verify real-world identity.",
+          "reason": "Explicitly states the required limitation of text review.",
+          "verdict": "met"
+        },
+        {
+          "index": 1,
+          "quote": "An approving review does not trigger a payment.",
+          "reason": "Explicitly states that approval does not trigger payment.",
+          "verdict": "met"
+        }
+      ],
+      "reviewed_at": 1796689854,
+      "round": 1,
+      "statement": {
+        "appeal": "",
+        "body": "This text review cannot verify real-world identity. An approving review does not trigger a payment. The rubric is fixed before submission; the author can appeal once, and each review round stays available for inspection.",
+        "body_sha256": "ab89104405cbdecddd8f4299e2871bff67809bfc654d0c25dc0541c0a5a4c18f",
+        "call": {
+          "appeal_seconds": 600,
+          "chain_id": 61999,
+          "closes_at": 1796775621,
+          "contract": "0xf130e95fa669db5df145f5e3892a523402bf97e7",
+          "nonce": "release-b016e48-demo-1",
+          "organizer": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+          "rubric": [
+            "Explicitly states that text review cannot verify real-world identity.",
+            "Explicitly states that an approving review does not trigger payment."
+          ],
+          "schema": "contributionreview.v1",
+          "title": "Evidence limitations - reproducible review demo"
+        },
+        "entry_id": "cre_c4fac77f1a364f0cc10ead10d47f21b9c6cdd1efafa4f5a303653c07d769f041"
+      },
+      "statement_sha256": "292897ae97116df9bfd059ad1f23d6aaa5f8a36c18307a41f86b5c8619230fdf"
+    },
+    {
+      "entry_id": "cre_c4fac77f1a364f0cc10ead10d47f21b9c6cdd1efafa4f5a303653c07d769f041",
+      "findings": [
+        {
+          "index": 0,
+          "quote": "This text review cannot verify real-world identity.",
+          "reason": "The exact opening sentence explicitly states that text review cannot verify real-world identity.",
+          "verdict": "met"
+        },
+        {
+          "index": 1,
+          "quote": "An approving review does not trigger a payment.",
+          "reason": "The second opening sentence explicitly states that an approving review does not trigger payment.",
+          "verdict": "met"
+        }
+      ],
+      "reviewed_at": 1796690064,
+      "round": 2,
+      "statement": {
+        "appeal": "Please reassess both criteria against the exact two opening sentences, not against any external claims. Preserve the first review and explain whether either criterion needs unavailable evidence.",
+        "body": "This text review cannot verify real-world identity. An approving review does not trigger a payment. The rubric is fixed before submission; the author can appeal once, and each review round stays available for inspection.",
+        "body_sha256": "ab89104405cbdecddd8f4299e2871bff67809bfc654d0c25dc0541c0a5a4c18f",
+        "call": {
+          "appeal_seconds": 600,
+          "chain_id": 61999,
+          "closes_at": 1796775621,
+          "contract": "0xf130e95fa669db5df145f5e3892a523402bf97e7",
+          "nonce": "release-b016e48-demo-1",
+          "organizer": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+          "rubric": [
+            "Explicitly states that text review cannot verify real-world identity.",
+            "Explicitly states that an approving review does not trigger payment."
+          ],
+          "schema": "contributionreview.v1",
+          "title": "Evidence limitations - reproducible review demo"
+        },
+        "entry_id": "cre_c4fac77f1a364f0cc10ead10d47f21b9c6cdd1efafa4f5a303653c07d769f041"
+      },
+      "statement_sha256": "2b69c3e2f2dcd8498bde66ef9b53d747feda2da149e06c40100625720626e471"
+    }
+  ],
+  "transactions": [
+    {
+      "method": "create_call",
+      "hash": "0x20fb7cee161506293d2e52e1a6f56ac43020c36b841484cc1d7a54d159d48288",
+      "sender": "0xE22D4Dc6865BD451411479D3A146EAFBd87D156B",
+      "id": "crc_e2f8fad96efb3c1fda294d83c2c6cc24b811a1b902a7eda13b3074a5cf9ba230",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "fees": {
+        "deposit": "94629900002588",
+        "userValue": "0",
+        "distribution": {
+          "leaderTimeunitsAllocation": "100",
+          "validatorTimeunitsAllocation": "200",
+          "appealRounds": "0",
+          "executionBudgetPerRound": "94629900000000",
+          "totalMessageFees": "0",
+          "rotations": [
+            "0"
+          ],
+          "maxPriceGenPerTimeUnit": "2",
+          "storageFeeMaxGasPrice": "300000000",
+          "receiptFeeMaxGasPrice": "300000000"
+        },
+        "locked": {
+          "genPerTimeUnit": "1",
+          "storageUnitPrice": "250000000",
+          "receiptGasPrice": "250000000"
+        },
+        "consumed": {
+          "executionConsumed": "78634250000000",
+          "storageFeeUsed": "6250000000",
+          "messageFeesConsumed": "0",
+          "messageFeesBudgetTotal": "0",
+          "leaderTimeunitsUsed": "1",
+          "validatorTimeunitsUsed": "3",
+          "perRound": [
+            {
+              "round": 0,
+              "consensusRound": "Accepted",
+              "leaderTimeunits": "1",
+              "validatorTimeunits": "3",
+              "maxValidatorTimeunits": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "submit_entry",
+      "hash": "0x470874517a989af6b145f84b2cfdd43426a97c9ee5292106cd1f9b6cf6a28246",
+      "sender": "0xE22D4Dc6865BD451411479D3A146EAFBd87D156B",
+      "id": "cre_c4fac77f1a364f0cc10ead10d47f21b9c6cdd1efafa4f5a303653c07d769f041",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "fees": {
+        "deposit": "94632300002588",
+        "userValue": "0",
+        "distribution": {
+          "leaderTimeunitsAllocation": "100",
+          "validatorTimeunitsAllocation": "200",
+          "appealRounds": "0",
+          "executionBudgetPerRound": "94632300000000",
+          "totalMessageFees": "0",
+          "rotations": [
+            "0"
+          ],
+          "maxPriceGenPerTimeUnit": "2",
+          "storageFeeMaxGasPrice": "300000000",
+          "receiptFeeMaxGasPrice": "300000000"
+        },
+        "locked": {
+          "genPerTimeUnit": "1",
+          "storageUnitPrice": "250000000",
+          "receiptGasPrice": "250000000"
+        },
+        "consumed": {
+          "executionConsumed": "78636250000000",
+          "storageFeeUsed": "8250000000",
+          "messageFeesConsumed": "0",
+          "messageFeesBudgetTotal": "0",
+          "leaderTimeunitsUsed": "1",
+          "validatorTimeunitsUsed": "4",
+          "perRound": [
+            {
+              "round": 0,
+              "consensusRound": "Accepted",
+              "leaderTimeunits": "1",
+              "validatorTimeunits": "4",
+              "maxValidatorTimeunits": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "assess",
+      "hash": "0x16dd2418c280f4e7aee0ce30911e58af13fc8acaedcb2847664620d9e2fa5a84",
+      "sender": "0xE22D4Dc6865BD451411479D3A146EAFBd87D156B",
+      "id": "crr_71ab942b17a2920561342ba2f4076f7bb630d0efb787c2cb07c17724d0e43f7c",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "fees": {
+        "deposit": "96258000002588",
+        "userValue": "0",
+        "distribution": {
+          "leaderTimeunitsAllocation": "100",
+          "validatorTimeunitsAllocation": "200",
+          "appealRounds": "0",
+          "executionBudgetPerRound": "96258000000000",
+          "totalMessageFees": "0",
+          "rotations": [
+            "0"
+          ],
+          "maxPriceGenPerTimeUnit": "2",
+          "storageFeeMaxGasPrice": "300000000",
+          "receiptFeeMaxGasPrice": "300000000"
+        },
+        "locked": {
+          "genPerTimeUnit": "1",
+          "storageUnitPrice": "250000000",
+          "receiptGasPrice": "250000000"
+        },
+        "consumed": {
+          "executionConsumed": "79991000000000",
+          "storageFeeUsed": "19000000000",
+          "messageFeesConsumed": "0",
+          "messageFeesBudgetTotal": "0",
+          "leaderTimeunitsUsed": "4",
+          "validatorTimeunitsUsed": "14",
+          "perRound": [
+            {
+              "round": 0,
+              "consensusRound": "Accepted",
+              "leaderTimeunits": "4",
+              "validatorTimeunits": "14",
+              "maxValidatorTimeunits": "6"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "appeal",
+      "hash": "0x729da7d738c027c7d1962957f1d0a4165ac3a3a1e27150508c9119c4e0afab98",
+      "sender": "0xE22D4Dc6865BD451411479D3A146EAFBd87D156B",
+      "id": "cre_c4fac77f1a364f0cc10ead10d47f21b9c6cdd1efafa4f5a303653c07d769f041",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "fees": {
+        "deposit": "94632000002588",
+        "userValue": "0",
+        "distribution": {
+          "leaderTimeunitsAllocation": "100",
+          "validatorTimeunitsAllocation": "200",
+          "appealRounds": "0",
+          "executionBudgetPerRound": "94632000000000",
+          "totalMessageFees": "0",
+          "rotations": [
+            "0"
+          ],
+          "maxPriceGenPerTimeUnit": "2",
+          "storageFeeMaxGasPrice": "300000000",
+          "receiptFeeMaxGasPrice": "300000000"
+        },
+        "locked": {
+          "genPerTimeUnit": "1",
+          "storageUnitPrice": "250000000",
+          "receiptGasPrice": "250000000"
+        },
+        "consumed": {
+          "executionConsumed": "78636000000000",
+          "storageFeeUsed": "8000000000",
+          "messageFeesConsumed": "0",
+          "messageFeesBudgetTotal": "0",
+          "leaderTimeunitsUsed": "1",
+          "validatorTimeunitsUsed": "3",
+          "perRound": [
+            {
+              "round": 0,
+              "consensusRound": "Accepted",
+              "leaderTimeunits": "1",
+              "validatorTimeunits": "3",
+              "maxValidatorTimeunits": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "assess",
+      "hash": "0xd66e7cb3921552a79383ce59335b6284ff42f5ac52b0bb6b8dd45509fbf96acd",
+      "sender": "0xE22D4Dc6865BD451411479D3A146EAFBd87D156B",
+      "id": "crr_3e20ea8b7838acca1375b1576ac991d2089d4756bec9c362a9466e74d9644093",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "fees": {
+        "deposit": "96782100002588",
+        "userValue": "0",
+        "distribution": {
+          "leaderTimeunitsAllocation": "100",
+          "validatorTimeunitsAllocation": "200",
+          "appealRounds": "0",
+          "executionBudgetPerRound": "96782100000000",
+          "totalMessageFees": "0",
+          "rotations": [
+            "0"
+          ],
+          "maxPriceGenPerTimeUnit": "2",
+          "storageFeeMaxGasPrice": "300000000",
+          "receiptFeeMaxGasPrice": "300000000"
+        },
+        "locked": {
+          "genPerTimeUnit": "1",
+          "storageUnitPrice": "250000000",
+          "receiptGasPrice": "250000000"
+        },
+        "consumed": {
+          "executionConsumed": "80307500000000",
+          "storageFeeUsed": "23500000000",
+          "messageFeesConsumed": "0",
+          "messageFeesBudgetTotal": "0",
+          "leaderTimeunitsUsed": "2",
+          "validatorTimeunitsUsed": "17",
+          "perRound": [
+            {
+              "round": 0,
+              "consensusRound": "Accepted",
+              "leaderTimeunits": "2",
+              "validatorTimeunits": "17",
+              "maxValidatorTimeunits": "5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "finalize",
+      "hash": "0x90d0c2d4742691f20958ea764a8d751ade3cb0b356e86f4168c077a3738972ee",
+      "sender": "0x58f6c58213afb34dcbbaee9f786a8eb540c0590e",
+      "id": "cre_c4fac77f1a364f0cc10ead10d47f21b9c6cdd1efafa4f5a303653c07d769f041",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "fees": {
+        "deposit": "378534000010352",
+        "userValue": "0",
+        "distribution": {
+          "leaderTimeunitsAllocation": "100",
+          "validatorTimeunitsAllocation": "200",
+          "appealRounds": "0",
+          "executionBudgetPerRound": "94633500000000",
+          "totalMessageFees": "0",
+          "rotations": [
+            "3"
+          ],
+          "maxPriceGenPerTimeUnit": "2",
+          "storageFeeMaxGasPrice": "300000000",
+          "receiptFeeMaxGasPrice": "300000000"
+        },
+        "locked": {
+          "genPerTimeUnit": "1",
+          "storageUnitPrice": "250000000",
+          "receiptGasPrice": "250000000"
+        },
+        "consumed": {
+          "executionConsumed": "78637250000000",
+          "storageFeeUsed": "9250000000",
+          "messageFeesConsumed": "0",
+          "messageFeesBudgetTotal": "0",
+          "leaderTimeunitsUsed": "1",
+          "validatorTimeunitsUsed": "3",
+          "perRound": [
+            {
+              "round": 0,
+              "consensusRound": "Accepted",
+              "leaderTimeunits": "1",
+              "validatorTimeunits": "3",
+              "maxValidatorTimeunits": "1"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

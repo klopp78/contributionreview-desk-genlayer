@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-08T06:30:57.566Z",
+  "address": "0xF130E95Fa669Db5dF145f5e3892a523402Bf97E7",
+  "chainId": 61999,
+  "version": "contributionreview.v1",
+  "sourceCommit": "b016e48662da0bfeedbe7c146e8f55858251a17d",
+  "normalization": "CRLF to LF; trim trailing whitespace only",
+  "normalizedSourceSha256": "48a6a37b0eaba36c5e218e009ddb7f95074d1ee61cbc91b8372d45b4072b77b7",
+  "normalizedSourceCharacters": 10751,
+  "sourceMatched": true
+}
