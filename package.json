@@ -1,1 +1,1 @@
-{"name":"contributionreview-desk","private":true,"type":"module","scripts":{"test":"node --test tests/client.test.js","start":"node preview.js"}}
+{"name":"contributionreview-desk","private":true,"type":"module","scripts":{"test":"node --test tests/client.test.js","start":"node preview.js","live:read":"node scripts/live-read.mjs"},"dependencies":{"genlayer-js":"2.0.0"}}
